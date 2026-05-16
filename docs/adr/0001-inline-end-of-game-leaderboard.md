@@ -1,0 +1,3 @@
+# Inline end-of-game leaderboard instead of a separate results route
+
+The original spec included a dedicated `/room/:code/results` route for the post-game leaderboard. We instead show the leaderboard inline within the existing game page (`/room/:code`), keeping the Chat panel visible alongside it. The reason is that the Chat is where the end-of-game banter happens — navigating away would kill that context. The trade-off is that the game page now has three distinct visual states (canvas, breather, leaderboard) instead of two, but this is handled with a single phase-driven conditional rather than routing logic.
